@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTeamTierOptions } from '@/lib/team-tier';
 import { isAdminSessionValid } from '@/lib/admin-auth';
 import { createClient } from '@/lib/supabase/server';
 import AdminLogin from './admin-login';
@@ -46,8 +47,7 @@ export default async function AdminJoinTeamPage() {
     const tactics = (tacticsResult.data || []).filter(
         (tactic): tactic is TacticOption => typeof tactic.tid === 'number' && Boolean(tactic.name),
     );
-    const tiers = Array.from(new Set((teamsResult.data || []).map((team) => team.tier).filter(Boolean)))
-        .sort(numericLabelOrder('T'));
+    const tiers = getTeamTierOptions((teamsResult.data || []).map((team) => team.tier));
     const seasons = Array.from(new Set((teamsResult.data || []).map((team) => team.season).filter(Boolean)))
         .sort(numericLabelOrder('S'));
 

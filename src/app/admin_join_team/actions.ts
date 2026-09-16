@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { isValidTeamTier } from '@/lib/team-tier';
 import { revalidatePath } from 'next/cache';
 import {
     createAdminSession,
@@ -64,7 +65,7 @@ function validateAndNormalizeDraft(input: TeamDraft): { draft?: TeamDraft; error
     validateText(draft.formation, '陣型', 20, errors);
     validateText(draft.season, '賽季', 10, errors);
 
-    if (!/^T\d+(?:\.\d+)?$/.test(draft.tier)) errors.push('Tier 格式必須為 T0、T0.5 等形式。');
+    if (!isValidTeamTier(draft.tier)) errors.push('請填寫 T0、T0.5 等評級，或選擇「其他陣容」。');
     if (!/^S\d+$/.test(draft.season)) errors.push('賽季格式必須為 S1、S2 等形式。');
     if (!FORMATIONS.includes(draft.formation as (typeof FORMATIONS)[number])) {
         errors.push('請選擇有效的陣型。');

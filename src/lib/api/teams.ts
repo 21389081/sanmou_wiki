@@ -1,13 +1,9 @@
 import { createClient } from '../supabase/server';
 import { getTeamGeneralImage } from '../supabase/storage';
 import type { Team, TeamFilters, TeamMember } from './types';
+import { normalizeTeamTier, parseTierOrder } from '../team-tier';
 
-export function parseTierOrder(tier: string): number {
-    const match = tier.match(/^T(\d+(\.\d+)?)$/);
-    if (!match) return 99;
-    const parsed = parseFloat(match[1]);
-    return isNaN(parsed) ? 99 : parsed;
-}
+export { parseTierOrder } from '../team-tier';
 
 export async function getTeams(filters?: TeamFilters): Promise<Team[]> {
     const supabase = await createClient();
@@ -25,7 +21,7 @@ export async function getTeams(filters?: TeamFilters): Promise<Team[]> {
 
     const teamIds = teams.map((t) => t.team_id).filter((id) => id != null);
     if (teamIds.length === 0) {
-        return teams.map((t) => ({ ...t, members: [] }));
+        return teams.map((t) => ({ ...t, tier: normalizeTeamTier(t.tier), members: [] }));
     }
 
     const { data: members, error: membersError } = await supabase
@@ -54,6 +50,7 @@ export async function getTeams(filters?: TeamFilters): Promise<Team[]> {
     let result = teams
         .map((t) => ({
             ...t,
+            tier: normalizeTeamTier(t.tier),
             members: membersMap.get(t.team_id) || [],
         }))
         .filter((t) => {

@@ -155,13 +155,13 @@ export default function Home() {
                     transition={{ duration: 0.6 }}
                     className='mb-4 inline-block px-3 py-1 bg-accent-gold/10 border border-accent-gold/20 rounded-full text-accent-gold text-xs uppercase tracking-[0.2em]'
                 >
-                    第一批次 S4 賽季即將來臨
+                    第一批次 S5 賽季火熱開打中
                 </motion.div>
                 <h1 className='text-4xl md:text-5xl font-serif mb-4 text-accent-gold  leading-tight'>
                     三謀<span className='text-foreground'>資料庫</span>
                 </h1>
                 <p className='text-foreground-muted max-w-xl mx-auto text-lg'>
-                    開始今日的三謀大學習，白板打贏課長指日可待。
+                    開始今日的三謀大學習，課長翻車平民樂呵。
                 </p>
             </div>
 

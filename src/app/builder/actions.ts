@@ -1,7 +1,8 @@
 "use server";
 
 import { createClient } from '@/lib/supabase/server';
-import { getTeams, parseTierOrder } from '@/lib/api/teams';
+import { getTeams } from '@/lib/api/teams';
+import { getTeamTierOptions } from '@/lib/team-tier';
 import type { Team, TeamFilters } from '@/lib/api/types';
 
 export async function fetchFilterOptions() {
@@ -12,11 +13,11 @@ export async function fetchFilterOptions() {
         throw new Error(error.message);
     }
 
-    const uniqueTiers = Array.from(new Set((teams || []).map((t) => t.tier).filter(Boolean)));
+    const tiers = getTeamTierOptions((teams || []).map((t) => t.tier));
     const uniqueSeasons = Array.from(new Set((teams || []).map((t) => t.season).filter(Boolean)));
 
     return {
-        tiers: uniqueTiers.sort((a, b) => parseTierOrder(a) - parseTierOrder(b)),
+        tiers,
         seasons: uniqueSeasons.sort(),
     };
 }

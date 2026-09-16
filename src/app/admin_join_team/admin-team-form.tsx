@@ -19,6 +19,7 @@ import {
     X,
 } from 'lucide-react';
 import { getGeneralImage } from '@/lib/supabase/storage';
+import { isValidTeamTier } from '@/lib/team-tier';
 import { createTeamAction, logoutAdminAction } from './actions';
 import SearchSelect, { type SearchOption } from './search-select';
 import {
@@ -72,7 +73,7 @@ function validateDraft(draft: TeamDraft, generals: Set<string>, tactics: Set<str
     const errors: string[] = [];
     if (!draft.teamName.trim()) errors.push('請填寫陣容名稱。');
     if (!/^S\d+$/i.test(draft.season.trim())) errors.push('賽季格式須為 S1、S2 等形式。');
-    if (!/^T\d+(?:\.\d+)?$/i.test(draft.tier.trim())) errors.push('Tier 格式須為 T0、T0.5 等形式。');
+    if (!isValidTeamTier(draft.tier)) errors.push('請填寫 T0、T0.5 等評級，或選擇「其他陣容」。');
     if (!FORMATIONS.includes(draft.formation as (typeof FORMATIONS)[number])) errors.push('請選擇陣型。');
 
     draft.members.forEach((member, index) => {
@@ -349,10 +350,10 @@ export default function AdminTeamForm({ generals, tactics, tiers, seasons }: Adm
                         />
                         <TextField
                             id='tier'
-                            label='Tier'
+                            label='評級／分類'
                             value={draft.tier}
                             onChange={(value) => updateBase('tier', value.toUpperCase())}
-                            placeholder='選擇或輸入 T0.5'
+                            placeholder='選擇或輸入 T0.5、其他陣容'
                             maxLength={10}
                             list='tier-options'
                         />
@@ -372,7 +373,7 @@ export default function AdminTeamForm({ generals, tactics, tiers, seasons }: Adm
                     </div>
                     <datalist id='season-options'>{seasons.map((season) => <option key={season} value={season} />)}</datalist>
                     <datalist id='tier-options'>{tiers.map((tier) => <option key={tier} value={tier} />)}</datalist>
-                    <p className='mt-4 text-xs text-foreground-muted'>賽季與 Tier 可輸入新值；格式分別為 S＋數字、T＋整數或小數。</p>
+                    <p className='mt-4 text-xs text-foreground-muted'>賽季格式為 S＋數字；評級可輸入 T＋整數或小數，沒有明確評級時請選擇「其他陣容」。</p>
                 </motion.section>
 
                 <section aria-labelledby='members-title'>
@@ -503,7 +504,7 @@ export default function AdminTeamForm({ generals, tactics, tiers, seasons }: Adm
                                 <div className='mb-6 grid gap-3 rounded-xl border border-white/8 bg-black/15 p-4 sm:grid-cols-4'>
                                     <PreviewRow label='陣容' value={draft.teamName} />
                                     <PreviewRow label='賽季' value={draft.season.toUpperCase()} />
-                                    <PreviewRow label='Tier' value={draft.tier.toUpperCase()} />
+                                    <PreviewRow label='評級／分類' value={draft.tier.toUpperCase()} />
                                     <PreviewRow label='陣型' value={draft.formation} />
                                 </div>
 

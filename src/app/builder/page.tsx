@@ -9,6 +9,7 @@ import { getGeneralImage, getTacticImage } from '@/lib/supabase/storage';
 import { fetchFilterOptions, fetchFilteredTeams } from './actions';
 import type { Team } from '@/lib/api/types';
 import TeamCard from '@/components/team-card';
+import { normalizeTeamTier } from '@/lib/team-tier';
 
 type BuilderGeneral = {
     gid: number;
@@ -164,7 +165,7 @@ export default function BuilderPage() {
     // 將回傳陣容依 Season 再依 Tier 分群
     const groupedBySeason = teams.reduce((acc, team) => {
         const season = team.season || '未知賽季';
-        const tier = team.tier || '無評級';
+        const tier = normalizeTeamTier(team.tier);
         if (!acc[season]) acc[season] = {};
         if (!acc[season][tier]) acc[season][tier] = [];
         acc[season][tier].push(team);
@@ -345,7 +346,7 @@ export default function BuilderPage() {
             {/* Query Toolbar */}
             <div className='glass p-4 rounded-xl border-white/5 flex flex-col md:flex-row gap-4 items-end mb-8'>
                 <div className='flex-1 w-full'>
-                    <label className='block text-xs text-foreground-muted mb-1'>評級 (Tier)</label>
+                    <label className='block text-xs text-foreground-muted mb-1'>評級／分類</label>
                     <select
                         value={selectedTier}
                         onChange={(e) => setSelectedTier(e.target.value)}
