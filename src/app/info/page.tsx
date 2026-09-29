@@ -161,7 +161,7 @@ export default function InfoPage() {
                     />
                     <LinkCard
                         title='鐵血雕饞'
-                        description='陸服目前流量最高的主播之一，本人也在台港澳新馬服征戰中。'
+                        description='陸服目前三謀區流量最高的主播之一。'
                         href='https://space.bilibili.com/345551781?spm_id_from=333.337.0.0'
                         icon={Video}
                         external
@@ -169,7 +169,7 @@ export default function InfoPage() {
                     />
                     <LinkCard
                         title='逃跑的阿桂'
-                        description='在台港澳新馬區征戰的全滿品大課長桂小五郎，對遊戲有著深厚的理解。'
+                        description='長州團團長兼全滿品大課長桂小五郎，對遊戲有著深厚的理解和豐富的經驗。'
                         href='https://www.youtube.com/@RunawayKatsura'
                         icon={Video}
                         external
