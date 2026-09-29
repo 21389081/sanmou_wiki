@@ -57,6 +57,7 @@ function validateAndNormalizeDraft(input: TeamDraft): { draft?: TeamDraft; error
         tier: normalize(input?.tier).toUpperCase(),
         formation: normalize(input?.formation),
         season: normalize(input?.season).toUpperCase(),
+        notes: normalize(input?.notes),
         members,
     };
 
@@ -64,6 +65,7 @@ function validateAndNormalizeDraft(input: TeamDraft): { draft?: TeamDraft; error
     validateText(draft.tier, 'Tier', 10, errors);
     validateText(draft.formation, '陣型', 20, errors);
     validateText(draft.season, '賽季', 10, errors);
+    if (draft.notes.length > 1000) errors.push('備註不可超過 1000 個字。');
 
     if (!isValidTeamTier(draft.tier)) errors.push('請填寫 T0、T0.5 等評級，或選擇「其他陣容」。');
     if (!/^S\d+$/.test(draft.season)) errors.push('賽季格式必須為 S1、S2 等形式。');
@@ -151,6 +153,7 @@ export async function createTeamAction(input: TeamDraft): Promise<ActionResult> 
             p_formation: draft.formation,
             p_season: draft.season,
             p_members: draft.members,
+            p_notes: draft.notes || null,
         });
 
         if (error) {

@@ -71,6 +71,7 @@ export type Team = {
     tier: string;
     formation: string;
     season: string;
+    notes: string | null;
     members: TeamMember[];
 };
 

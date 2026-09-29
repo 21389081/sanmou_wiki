@@ -65,6 +65,7 @@ function createEmptyDraft(): TeamDraft {
         tier: '',
         formation: '',
         season: '',
+        notes: '',
         members: [createEmptyMember(1), createEmptyMember(2), createEmptyMember(3)],
     };
 }
@@ -75,6 +76,7 @@ function validateDraft(draft: TeamDraft, generals: Set<string>, tactics: Set<str
     if (!/^S\d+$/i.test(draft.season.trim())) errors.push('賽季格式須為 S1、S2 等形式。');
     if (!isValidTeamTier(draft.tier)) errors.push('請填寫 T0、T0.5 等評級，或選擇「其他陣容」。');
     if (!FORMATIONS.includes(draft.formation as (typeof FORMATIONS)[number])) errors.push('請選擇陣型。');
+    if (draft.notes.trim().length > 1000) errors.push('備註不可超過 1000 個字。');
 
     draft.members.forEach((member, index) => {
         const label = POSITION_LABELS[index];
@@ -156,6 +158,43 @@ function PreviewRow({ label, value }: { label: string; value: string }) {
     );
 }
 
+function TextAreaField({
+    id,
+    label,
+    value,
+    onChange,
+    placeholder,
+    maxLength,
+}: {
+    id: string;
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+    placeholder: string;
+    maxLength: number;
+}) {
+    return (
+        <div>
+            <label htmlFor={id} className='mb-1.5 flex items-center gap-2 text-xs text-foreground-muted'>
+                {label}
+                <span className='text-[10px] text-foreground-muted/60'>選填</span>
+            </label>
+            <textarea
+                id={id}
+                value={value}
+                onChange={(event) => onChange(event.target.value)}
+                placeholder={placeholder}
+                maxLength={maxLength}
+                rows={3}
+                className='w-full resize-y rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-sm leading-6 outline-none transition placeholder:text-foreground-muted/45 focus:border-accent-gold/55 focus:ring-2 focus:ring-accent-gold/10'
+            />
+            <div className='mt-1 text-right text-[10px] text-foreground-muted/55'>
+                {value.length} / {maxLength}
+            </div>
+        </div>
+    );
+}
+
 export default function AdminTeamForm({ generals, tactics, tiers, seasons }: AdminTeamFormProps) {
     const router = useRouter();
     const [draft, setDraft] = useState<TeamDraft>(createEmptyDraft);
@@ -186,7 +225,7 @@ export default function AdminTeamForm({ generals, tactics, tiers, seasons }: Adm
         .flatMap((member) => [member.skill1, member.skill1Alt, member.skill2, member.skill2Alt])
         .filter(Boolean);
 
-    const updateBase = (field: 'teamName' | 'tier' | 'formation' | 'season', value: string) => {
+    const updateBase = (field: 'teamName' | 'tier' | 'formation' | 'season' | 'notes', value: string) => {
         setDraft((current) => ({ ...current, [field]: value }));
         setCreatedTeam(null);
     };
@@ -374,6 +413,16 @@ export default function AdminTeamForm({ generals, tactics, tiers, seasons }: Adm
                     <datalist id='season-options'>{seasons.map((season) => <option key={season} value={season} />)}</datalist>
                     <datalist id='tier-options'>{tiers.map((tier) => <option key={tier} value={tier} />)}</datalist>
                     <p className='mt-4 text-xs text-foreground-muted'>賽季格式為 S＋數字；評級可輸入 T＋整數或小數，沒有明確評級時請選擇「其他陣容」。</p>
+                    <div className='mt-4 border-t border-white/8 pt-4'>
+                        <TextAreaField
+                            id='notes'
+                            label='備註'
+                            value={draft.notes}
+                            onChange={(value) => updateBase('notes', value)}
+                            placeholder='補充陣容使用時機、替代方案或操作要點；留空則不會顯示在配將助手。'
+                            maxLength={1000}
+                        />
+                    </div>
                 </motion.section>
 
                 <section aria-labelledby='members-title'>
@@ -507,6 +556,13 @@ export default function AdminTeamForm({ generals, tactics, tiers, seasons }: Adm
                                     <PreviewRow label='評級／分類' value={draft.tier.toUpperCase()} />
                                     <PreviewRow label='陣型' value={draft.formation} />
                                 </div>
+
+                                {draft.notes.trim() && (
+                                    <div className='mb-6 rounded-xl border border-accent-gold/15 bg-accent-gold/[0.04] p-4'>
+                                        <p className='mb-2 text-[10px] tracking-[0.2em] text-accent-gold/70'>備註</p>
+                                        <p className='whitespace-pre-wrap text-sm leading-6 text-foreground-muted'>{draft.notes.trim()}</p>
+                                    </div>
+                                )}
 
                                 <div className='grid gap-4 lg:grid-cols-3'>
                                     {draft.members.map((member, index) => {

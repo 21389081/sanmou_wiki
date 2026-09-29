@@ -41,6 +41,7 @@ export type TeamDraft = {
     tier: string;
     formation: string;
     season: string;
+    notes: string;
     members: TeamMemberDraft[];
 };
 

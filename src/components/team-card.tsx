@@ -78,6 +78,16 @@ export default function TeamCard({ team }: TeamCardProps) {
                         <GeneralCard key={member.members_id} member={member} />
                     ))}
                 </div>
+                {team.notes?.trim() && (
+                    <div className='mt-4 border-t border-white/10 pt-4'>
+                        <div className='rounded-lg border border-accent-gold/15 bg-accent-gold/[0.04] px-3.5 py-3'>
+                            <div className='mb-1.5 text-xs tracking-[0.16em] text-accent-gold/70'>備註</div>
+                            <p className='whitespace-pre-wrap text-sm leading-6 text-foreground-muted'>
+                                {team.notes.trim()}
+                            </p>
+                        </div>
+                    </div>
+                )}
             </div>
         </motion.div>
     );
