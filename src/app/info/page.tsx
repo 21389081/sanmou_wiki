@@ -185,8 +185,8 @@ export default function InfoPage() {
                 </h2>
                 <div className='grid gap-6 md:grid-cols-2'>
                     <LinkCard
-                        title='阿祐小舖官方Line帳號'
-                        description='開荒控號需求或是單純來聊聊天都可以~'
+                        title='官方Line帳號'
+                        description='開荒控號、毛地、網頁製作需求或是單純來聊聊天都可以~'
                         href='https://lin.ee/Uk2HqRE'
                         icon={MessageSquare}
                         external

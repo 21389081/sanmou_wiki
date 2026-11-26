@@ -155,7 +155,7 @@ export default function Home() {
                     transition={{ duration: 0.6 }}
                     className='mb-4 inline-block px-3 py-1 bg-accent-gold/10 border border-accent-gold/20 rounded-full text-accent-gold text-xs uppercase tracking-[0.2em]'
                 >
-                    第一批次 S6 《興漢討逆》 賽季火熱開打中
+                    第一批次 S7 《陳倉之圍》 賽季火熱開打中
                 </motion.div>
                 <h1 className='text-4xl md:text-5xl font-serif mb-4 text-accent-gold  leading-tight'>
                     三謀<span className='text-foreground'>資料庫</span>
