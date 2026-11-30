@@ -19,7 +19,8 @@
     --color-purple: #6b4c8c;
 
     /* Typography */
-    --font-serif: 'Noto Serif TC', serif;
+    --font-sans: 'Inter Variable', sans-serif;
+    --font-serif: 'Noto Serif TC Variable', serif;
 }
 
 :root {
