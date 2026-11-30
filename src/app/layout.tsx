@@ -1,15 +1,9 @@
 import type { Metadata } from 'next';
-import { Noto_Serif_TC, Inter } from 'next/font/google';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-serif-tc';
 import './globals.css';
 import Navbar from '@/components/navbar';
 import LayoutTransition from '@/components/layout-transition';
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-const notoSerif = Noto_Serif_TC({
-    weight: ['400', '700', '900'],
-    subsets: ['latin'],
-    variable: '--font-serif',
-});
 
 export const metadata: Metadata = {
     title: {
@@ -34,7 +28,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang='zh-TW' className={`${inter.variable} ${notoSerif.variable}`}>
+        <html lang='zh-TW'>
             <body className='antialiased min-h-screen flex flex-col text-foreground selection:bg-accent-gold/30 selection:text-accent-gold'>
                 <Navbar />
                 <main className='pt-20 px-4 max-w-7xl mx-auto flex-grow w-full overflow-hidden'>
