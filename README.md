@@ -133,16 +133,3 @@ npm run build    # 建置生產版本
 npm run start    # 啟動生產伺服器
 npm run lint     # 執行程式碼檢查
 ```
-
-## 戰場環境
-
-正式頁面為 '/battlefield'，以 '?season=S7' 切換賽季，預設使用資料庫中最新的賽季。
-伺服器使用既有的 SUPABASE_SECRET_KEY，分頁讀取啟用 RLS 的 battle_info，
-並只將彙總後的陣容與配法資料傳給瀏覽器；不需開放戰報表的匿名讀取權限。
-
-統計規則見 CONTEXT.md。執行 'node --test src/lib/battlefield.test.mjs'
-可驗證賽季隔離、顯示門檻、平局、同陣容互打、戰法順序合併及超過 1,000 筆資料的計算。
-
-設計來源保存在[樣板封存分支](https://github.com/21389081/sanmou_wiki/tree/codex/battlefield-prototype)（commit 22c9bed）。
-確認採用 A 方案的排名列表，移除統計概況、統計說明與樣板切換控制；
-正式頁面不包含 CSV 快照及其他候選版型。

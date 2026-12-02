@@ -16,8 +16,6 @@ npm run lint   # ESLint 9 (flat config)
 ```
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-ADMIN_PASSWORD=your_password
-SUPABASE_SECRET_KEY=your_secret_key
 
 ```
 
@@ -34,7 +32,7 @@ SUPABASE_SECRET_KEY=your_secret_key
 
 | 目錄                | 用途                                                                                            |
 | ------------------- | ----------------------------------------------------------------------------------------------- |
-| `src/app/`          | 頁面路由 (`generals/`, `tactics/`, `buffs/`, `stats/`, `info/`, `builder/`, `admin_join_team/`) |
+| `src/app/`          | 頁面路由 (`generals/`, `tactics/`, `buffs/`, `stats/`, `info/`, `builder/`) |
 | `src/components/`   | 共用元件 (`Navbar`, `GeneralCard`, `TacticCard`, `LayoutTransition`)                            |
 | `src/lib/api.ts`    | Supabase 查詢函式（Server Component 用）                                                        |
 | `src/lib/supabase/` | `server.ts` 用於 RSC；`storage.ts` 處理圖片 URL                                                 |

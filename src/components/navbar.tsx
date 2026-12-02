@@ -40,7 +40,6 @@ type Tactic = {
 const navItems = [
     { name: '首頁', href: '/', icon: Home },
     { name: '配將助手', href: '/builder', icon: Puzzle },
-    { name: '戰場環境', href: '/battlefield', icon: Swords },
     { name: '圖鑑', href: '/generals', icon: BookOpen, hasDropdown: true, dropdownItems: [
         { name: '武將圖鑑', href: '/generals', icon: Users },
         { name: '戰法圖鑑', href: '/tactics', icon: Sword },
